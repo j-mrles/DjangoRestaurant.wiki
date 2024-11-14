@@ -8,21 +8,26 @@ This document outlines the manual test cases for testing the sanitization and se
    - **Username**: `validuser`
    - **Password**: `validpassword`
    - **Expected Outcome**: Successful login if the credentials match an existing user.
+   - **Actual Outcome**: Successful login if the credentials match an existing user.
 
 2. **SQL Injection in Username**
    - **Username**: `admin' OR '1'='1`
    - **Password**: `any_password`
    - **Expected Outcome**: Login fails; input is sanitized or rejected without breaking the application.
+   - **Actual Outcome**: Login fails; input is sanitized or rejected without breaking the application.
 
 3. **SQL Injection in Password**
    - **Username**: `admin`
    - **Password**: `password' OR '1'='1`
    - **Expected Outcome**: Login fails; input is sanitized or rejected.
+   - **Actual Outcome**: Login fails; input is sanitized or rejected.
 
 4. **JavaScript Injection in Username**
    - **Username**: `<script>alert('XSS');</script>`
    - **Password**: `any_password`
    - **Expected Outcome**: Login fails, no JavaScript executes, input is displayed or handled safely.
+   - **Actual Outcome**: Login fails, no JavaScript executes, input is displayed or handled safely.
+
 
 ### How to Manually Test
 
